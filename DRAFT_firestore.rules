@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global helpers
+    function isSignedIn() { return request.auth != null; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    // Simulation Packages
+    match /simulation_packages/{packageId} {
+      allow create: if true; // Allow anonymous submissions
+      allow read: if true; // Allow anyone to read aggregated results
+      // Note: In an actual production app, I would restrict read to aggregated data only via backend,
+      // but here we allow public read for the "Perspectives" page if needed, 
+      // though typically we'd fetch an average.
+    }
+
+    // Citizen Responses
+    match /prompt_responses/{responseId} {
+      allow create: if true;
+      allow read: if true;
+    }
+
+    // Prompts (Admin controlled)
+    match /prompts/{promptId} {
+      allow read: if true;
+      allow write: if false; // Only via backend or admin
+    }
+  }
+}

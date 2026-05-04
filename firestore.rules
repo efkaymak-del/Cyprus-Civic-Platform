@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) { 
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    }
+    
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isEmailVerified() { return request.auth.token.email_verified == true; }
+
+    function isValidSimulationPackage(data) {
+      return data.sessionId is string && data.sessionId.size() <= 128
+        && data.language in ['el', 'tr', 'en']
+        && data.territoryNorthPct is number && data.territoryNorthPct >= 20 && data.territoryNorthPct <= 40
+        && data.governanceModel is string && data.governanceModel.size() <= 64
+        && data.propertyRestitutionPct is number && data.propertyRestitutionPct >= 0 && data.propertyRestitutionPct <= 100
+        && data.securityGuarantorSystem is string && data.securityGuarantorSystem.size() <= 64;
+    }
+
+    match /simulation_packages/{packageId} {
+      allow create: if isValidSimulationPackage(incoming());
+      allow list: if true; // Public for aggregation analysis
+      allow get: if true;
+    }
+
+    match /prompt_responses/{responseId} {
+      allow create: if incoming().responseText is string && incoming().responseText.size() <= 5000;
+      allow list: if true;
+      allow get: if true;
+    }
+
+    match /prompts/{promptId} {
+      allow read: if true;
+    }
+  }
+}

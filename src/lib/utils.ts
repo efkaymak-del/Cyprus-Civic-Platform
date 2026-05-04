@@ -1,0 +1,13 @@
+/**
+ * Common utility functions for the application.
+ */
+import { clsx, type ClassValue } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+export function formatNumber(num: number, locale: string = 'en') {
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(num);
+}

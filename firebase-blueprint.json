@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "SimulationPackage": {
+      "title": "Simulation Package",
+      "description": "A set of configuration choices for a proposed Cyprus settlement.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "language": { "type": "string", "enum": ["el", "tr", "en"] },
+        "community": { "type": "string", "enum": ["greek-cypriot", "turkish-cypriot", "other", "prefer-not-to-say"] },
+        "ageRange": { "type": "string" },
+        "region": { "type": "string" },
+        "gender": { "type": "string" },
+        "territoryNorthPct": { "type": "number" },
+        "governanceModel": { "type": "string" },
+        "governancePresidency": { "type": "string" },
+        "governanceLegislature": { "type": "string" },
+        "governanceVetoScope": { "type": "string" },
+        "propertyRestitutionPct": { "type": "number" },
+        "propertyCompensationModel": { "type": "string" },
+        "propertyOccupantProtection": { "type": "string" },
+        "propertyTimelineYears": { "type": "integer" },
+        "propertyInternationalFund": { "type": "number" },
+        "securityGuarantorSystem": { "type": "string" },
+        "securityTroopPresence": { "type": "string" },
+        "securityTroopTimeline": { "type": "integer" },
+        "securityEuRole": { "type": "string" },
+        "securityDemilitarization": { "type": "string" },
+        "reasoningText": { "type": "string" }
+      },
+      "required": ["sessionId", "createdAt", "language", "community", "territoryNorthPct", "governanceModel", "propertyRestitutionPct", "securityGuarantorSystem"]
+    },
+    "PromptResponse": {
+      "title": "Prompt Response",
+      "description": "A user's response to an open-ended civic prompt.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "promptId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "language": { "type": "string", "enum": ["el", "tr", "en"] },
+        "community": { "type": "string" },
+        "ageRange": { "type": "string" },
+        "region": { "type": "string" },
+        "gender": { "type": "string" },
+        "responseText": { "type": "string" }
+      },
+      "required": ["sessionId", "promptId", "createdAt", "language", "responseText"]
+    },
+    "Prompt": {
+      "title": "Prompt",
+      "description": "A question or dilemma for citizens to respond to.",
+      "type": "object",
+      "properties": {
+        "textEl": { "type": "string" },
+        "textTr": { "type": "string" },
+        "textEn": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["textEl", "textTr", "textEn", "active"]
+    }
+  },
+  "firestore": {
+    "simulation_packages/{packageId}": {
+      "schema": "SimulationPackage",
+      "description": "Submitted simulation results"
+    },
+    "prompt_responses/{responseId}": {
+      "schema": "PromptResponse",
+      "description": "Citizen responses to prompts"
+    },
+    "prompts/{promptId}": {
+      "schema": "Prompt",
+      "description": "Active prompts for the community"
+    }
+  }
+}

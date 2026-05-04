@@ -1,0 +1,6 @@
+{
+  "name": "Cyprus Civic Platform",
+  "description": "An interactive trilingual platform for civic engagement on the Cyprus peace process, featuring a negotiation simulation and community perspectives.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["Simulation", "Interactive Maps", "Trilingual Support", "Data Visualization"]
+}
